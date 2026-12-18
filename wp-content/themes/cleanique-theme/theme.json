@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "layout": { "contentSize": "760px", "wideSize": "1160px" },
+    "color": {
+      "palette": [
+        { "slug": "clq-ink", "name": "Cleanique Navy", "color": "#0f172a" },
+        { "slug": "clq-brand", "name": "Cleanique Blue", "color": "#2f5cf0" },
+        { "slug": "clq-soft", "name": "Cleanique Sky", "color": "#eff6ff" },
+        { "slug": "clq-white", "name": "Putih", "color": "#ffffff" }
+      ]
+    },
+    "typography": {
+      "fontSizes": [
+        { "slug": "clq-body", "name": "Isi", "size": "1rem" },
+        { "slug": "clq-section", "name": "Judul bagian", "size": "clamp(1.5rem, 3vw, 2.5rem)" }
+      ]
+    },
+    "spacing": {
+      "units": ["px", "rem", "%"],
+      "spacingSizes": [
+        { "slug": "clq-small", "name": "Rapat", "size": "0.75rem" },
+        { "slug": "clq-medium", "name": "Sedang", "size": "1.5rem" },
+        { "slug": "clq-large", "name": "Lapang", "size": "3rem" }
+      ]
+    }
+  }
+}

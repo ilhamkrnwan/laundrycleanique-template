@@ -29,7 +29,7 @@ function cleanique_register_custom_post_types() {
             'menu_name'             => __('Kemitraan', 'cleanique'),
         ],
         'public'             => true,
-        'has_archive'        => true,
+        'has_archive'        => !get_option('cleanique_gutenberg_catalog'),
         'rewrite'            => ['slug' => 'kemitraan', 'with_front' => false],
         'supports'           => ['title', 'editor', 'thumbnail', 'excerpt'],
         'menu_icon'          => 'dashicons-groups',

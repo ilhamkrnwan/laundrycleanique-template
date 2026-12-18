@@ -1,0 +1,26 @@
+.cq-editor-container {
+  margin-block: 0.5rem;
+}
+
+.cq-editor-container:has(> .cq-editor-section-label) {
+  padding: 1rem;
+  border: 1px solid #dbe2e9;
+  border-radius: 6px;
+}
+
+.cq-editor-section-label {
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: #34485a;
+}
+
+.cq-editor-decor {
+  color: #536477;
+  font-size: 0.75rem;
+}
+
+.cq-editor-image img {
+  max-width: min(100%, 480px);
+  max-height: 320px;
+  object-fit: contain;
+}

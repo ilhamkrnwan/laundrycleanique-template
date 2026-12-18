@@ -59,3 +59,7 @@ test_*.php
 seed_*.php
 page_*.html
 scratch/
+
+# Local Documentation & Archived Root Images
+dokumentasi/
+.impeccable/

@@ -183,7 +183,7 @@ body {
 
 /* Accessibility Focus Ring Global */
 :focus-visible {
-  outline: 3px solid var(--cq-primary);
+  outline: 3px solid var(--cq-primary-dark);
   outline-offset: 3px;
   border-radius: 4px;
 }

@@ -102,11 +102,12 @@ $categories = get_categories(['hide_empty' => true]);
             <article class="cq-article-bento cq-article-card-bento <?php echo esc_attr($is_wide_bento); ?>">
               <div class="cq-bento-thumb-wrap cq-bento-card-thumb-wrap">
                 <a href="<?php the_permalink(); ?>" aria-label="<?php the_title_attribute(); ?>">
-                  <?php if (has_post_thumbnail()) : ?>
-                    <?php the_post_thumbnail($is_wide_bento ? 'large' : 'cleanique-card', ['loading' => ($post_counter === 1 ? 'eager' : 'lazy'), 'alt' => get_the_title()]); ?>
-                  <?php else : ?>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/01-thumbnail-kembangkan-bisnis-laundry.webp'); ?>" alt="<?php the_title_attribute(); ?>" loading="lazy">
-                  <?php endif; ?>
+                  <?php
+                  echo cleanique_get_article_thumbnail_html(get_the_ID(), $is_wide_bento ? 'large' : 'cleanique-card', [
+                      'loading' => ($post_counter === 1 ? 'eager' : 'lazy'),
+                      'alt'     => get_the_title(),
+                  ]);
+                  ?>
                 </a>
                 <div class="cq-bento-badges cq-bento-card-badges">
                   <span class="cq-bento-tag cq-bento-card-tag">

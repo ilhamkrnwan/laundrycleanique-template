@@ -9,12 +9,14 @@
 $is_paket_usaha = is_page_template('templates/page-paket-usaha.php') || is_page('paket-usaha-laundry');
 $is_aplikasi_laundry = is_page_template('templates/page-aplikasi-laundry.php') || is_page('aplikasi-laundry');
 $is_landing_page = $is_paket_usaha || $is_aplikasi_laundry;
+$is_gutenberg_landing = is_page_template('templates/page-gutenberg.php');
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
   <meta charset="<?php bloginfo('charset'); ?>">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="google-site-verification" content="-05FHNMNkGm4EQHycrGdXMGl5uFqYjbecAa_TLl3nwE" />
   <?php wp_head(); ?>
 </head>
 <body <?php body_class($is_landing_page ? 'cq-body-landing-page' : 'cq-body-compro'); ?>>
@@ -39,7 +41,11 @@ $is_landing_page = $is_paket_usaha || $is_aplikasi_laundry;
           <li role="none"><a href="#top" class="cq-nav-link" role="menuitem">Home</a></li>
           <li role="none"><a href="#masalah" class="cq-nav-link" role="menuitem">Masalah</a></li>
           <li role="none"><a href="#fitur" class="cq-nav-link" role="menuitem">Fitur</a></li>
-          <li role="none"><a href="#testimoni" class="cq-nav-link" role="menuitem">Testimoni</a></li>
+          <?php if ($is_gutenberg_landing) : ?>
+            <li role="none"><a href="#demo" class="cq-nav-link" role="menuitem">Cek Status</a></li>
+          <?php else : ?>
+            <li role="none"><a href="#testimoni" class="cq-nav-link" role="menuitem">Testimoni</a></li>
+          <?php endif; ?>
           <li role="none"><a href="#pricing" class="cq-nav-link" role="menuitem">Harga</a></li>
           <li role="none"><a href="#faq" class="cq-nav-link" role="menuitem">FAQ</a></li>
         </ul>
@@ -57,12 +63,18 @@ $is_landing_page = $is_paket_usaha || $is_aplikasi_laundry;
         <!-- Modern Pill Navigation for Peluang Usaha Laundry -->
         <ul class="cq-nav-menu cq-nav-menu-app" role="menubar">
           <li role="none"><a href="#top" class="cq-nav-link" role="menuitem">Home</a></li>
-          <li role="none"><a href="#peluang" class="cq-nav-link" role="menuitem">Peluang</a></li>
-          <li role="none"><a href="#masalah" class="cq-nav-link" role="menuitem">Anti-Gagal</a></li>
-          <li role="none"><a href="#solusi" class="cq-nav-link" role="menuitem">Solusi</a></li>
-          <li role="none"><a href="#fasilitas" class="cq-nav-link" role="menuitem">Fasilitas</a></li>
+          <?php if (!$is_gutenberg_landing) : ?>
+            <li role="none"><a href="#peluang" class="cq-nav-link" role="menuitem">Peluang</a></li>
+            <li role="none"><a href="#masalah" class="cq-nav-link" role="menuitem">Anti-Gagal</a></li>
+            <li role="none"><a href="#solusi" class="cq-nav-link" role="menuitem">Solusi</a></li>
+            <li role="none"><a href="#fasilitas" class="cq-nav-link" role="menuitem">Fasilitas</a></li>
+          <?php endif; ?>
           <li role="none"><a href="#pilihan-paket" class="cq-nav-link" role="menuitem">Paket</a></li>
-          <li role="none"><a href="#mitra-sukses" class="cq-nav-link" role="menuitem">Mitra Sukses</a></li>
+          <?php if ($is_gutenberg_landing) : ?>
+            <li role="none"><a href="#alur-kemitraan" class="cq-nav-link" role="menuitem">Persiapan</a></li>
+          <?php else : ?>
+            <li role="none"><a href="#mitra-sukses" class="cq-nav-link" role="menuitem">Mitra Sukses</a></li>
+          <?php endif; ?>
           <li role="none"><a href="#faq" class="cq-nav-link" role="menuitem">FAQ</a></li>
         </ul>
         <div class="cq-lp-header-actions">

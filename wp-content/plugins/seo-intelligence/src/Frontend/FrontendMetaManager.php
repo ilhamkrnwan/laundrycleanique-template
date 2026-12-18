@@ -63,7 +63,7 @@ final class FrontendMetaManager
         }
 
         $canonical = $this->getCanonicalUrl();
-        $description = $this->getMetaDescription();
+        $description = (string) apply_filters('seoi_frontend_description', $this->getMetaDescription());
         $title = wp_get_document_title();
         $siteName = get_bloginfo('name') ?: 'Cleanique Laundry';
         $imageUrl = $this->getShareImageUrl();
@@ -72,6 +72,8 @@ final class FrontendMetaManager
 
         // 1. Canonical Link
         if (!empty($canonical)) {
+            // Core prints its canonical later in wp_head. Keep one canonical owner.
+            remove_action('wp_head', 'rel_canonical');
             echo '<link rel="canonical" href="' . esc_url($canonical) . '" />' . "\n";
         }
 
@@ -145,7 +147,7 @@ final class FrontendMetaManager
 
         if (is_singular()) {
             $id = get_queried_object_id();
-            return get_permalink($id) ?: '';
+            return wp_get_canonical_url($id) ?: (get_permalink($id) ?: '');
         }
 
         if (is_category() || is_tag() || is_tax()) {

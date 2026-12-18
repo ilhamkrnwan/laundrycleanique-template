@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cleanique/landing-element",
+  "title": "Elemen Landing Cleanique",
+  "category": "design",
+  "textdomain": "cleanique",
+  "editorScript": "file:./editor.js",
+  "editorStyle": "file:./editor.css",
+  "attributes": {
+    "kind": { "type": "string", "default": "container" },
+    "tag": { "type": "string", "default": "div" },
+    "markup": { "type": "object", "default": {} },
+    "text": { "type": "string", "default": "" },
+    "label": { "type": "string", "default": "" },
+    "icons": { "type": "array", "default": [] },
+    "offer": { "type": "string", "default": "" }
+  },
+  "supports": { "html": false, "customClassName": false, "inserter": false }
+}

@@ -10,12 +10,13 @@ if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
 
-define('CLEANIQUE_VERSION', '1.7.9');
+define('CLEANIQUE_VERSION', '1.8.6');
 define('CLEANIQUE_DIR', get_template_directory());
 define('CLEANIQUE_URI', get_template_directory_uri());
 
 // Require modular files
 require_once CLEANIQUE_DIR . '/inc/post-types.php';
+require_once CLEANIQUE_DIR . '/inc/gutenberg.php';
 
 /**
  * Setup tema: support & fitur dasar WordPress
@@ -165,6 +166,27 @@ function cleanique_enqueue_assets() {
         [],
         null
     );
+
+    if (is_front_page() || is_page_template('templates/page-gutenberg.php') || is_singular('post') || is_search()) {
+        $front_style  = '/assets/css/front-saas.css';
+        $front_script = '/assets/js/front-saas.js';
+        wp_enqueue_style(
+            'cleanique-front-saas-style',
+            CLEANIQUE_URI . $front_style,
+            ['cleanique-fonts'],
+            is_file(CLEANIQUE_DIR . $front_style) ? filemtime(CLEANIQUE_DIR . $front_style) : CLEANIQUE_VERSION
+        );
+
+        wp_enqueue_script(
+            'cleanique-front-saas-script',
+            CLEANIQUE_URI . $front_script,
+            [],
+            is_file(CLEANIQUE_DIR . $front_script) ? filemtime(CLEANIQUE_DIR . $front_script) : CLEANIQUE_VERSION,
+            true
+        );
+
+        return;
+    }
 
     // 2. Remix Icon (Universal Modern Icon Library - https://remixicon.com)
     wp_enqueue_style(
