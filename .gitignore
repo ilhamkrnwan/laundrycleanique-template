@@ -63,3 +63,7 @@ scratch/
 # Local Documentation & Archived Root Images
 dokumentasi/
 .impeccable/
+assets-motion/
+template-ulama.csv
+/*.png
+/*.gif

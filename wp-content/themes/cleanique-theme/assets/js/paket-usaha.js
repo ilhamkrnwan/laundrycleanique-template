@@ -5,8 +5,6 @@
   'use strict';
 
   var switchers = document.querySelectorAll('[data-evo-switcher]');
-  if (!switchers.length) return;
-
   switchers.forEach(function (root) {
     var tabs = Array.from(root.querySelectorAll('[data-evo-tab]'));
     var panels = Array.from(root.querySelectorAll('[data-evo-panel]'));
@@ -46,5 +44,27 @@
 
     var initial = tabs.find(function (t) { return t.getAttribute('aria-selected') === 'true'; }) || tabs[0];
     activate(initial.getAttribute('data-evo-tab'), false);
+  });
+
+  var mitraGroups = document.querySelectorAll('[data-mitra-filter-group]');
+  mitraGroups.forEach(function (group) {
+    var buttons = Array.from(group.querySelectorAll('[data-mitra-filter]'));
+    var cards = Array.from(group.querySelectorAll('[data-mitra-city]'));
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-mitra-filter') || 'all';
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        cards.forEach(function (card) {
+          var city = card.getAttribute('data-mitra-city') || '';
+          card.hidden = filter !== 'all' && city !== filter;
+        });
+      });
+    });
   });
 })();

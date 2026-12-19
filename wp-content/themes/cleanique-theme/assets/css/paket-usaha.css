@@ -1565,3 +1565,152 @@
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   DAFTAR MITRA AKTIF (KEMITRAAN)
+   ========================================================================== */
+.clq-editorial .clq-mitra-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.clq-editorial .clq-mitra-filter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--pk-line-light);
+  border-radius: var(--pk-r-pill);
+  background: #ffffff;
+  color: var(--pk-ink);
+  font: 600 0.875rem/1.3 var(--cqlp-font-heading);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.clq-editorial .clq-mitra-filter:hover {
+  border-color: #c6d4f2;
+  background: var(--pk-surface);
+  color: var(--pk-accent-dark);
+}
+
+.clq-editorial .clq-mitra-filter.is-active {
+  background: var(--pk-accent);
+  border-color: var(--pk-accent);
+  color: #ffffff;
+}
+
+.clq-editorial .clq-mitra-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.2vw, 2.5rem) clamp(1.25rem, 2.4vw, 1.75rem);
+}
+
+.clq-editorial .clq-mitra-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.clq-editorial .clq-mitra-item[hidden] {
+  display: none;
+}
+
+.clq-editorial .clq-mitra-thumb {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--pk-line-light);
+  border-radius: var(--pk-r-media);
+  background: var(--pk-surface);
+  margin: 0 0 0.2rem;
+  transition: border-color 180ms ease, box-shadow 220ms ease;
+}
+
+.clq-editorial .clq-mitra-item:hover .clq-mitra-thumb {
+  border-color: #c6d4f2;
+  box-shadow: 0 14px 30px -18px rgba(15, 23, 42, 0.2);
+}
+
+.clq-editorial .clq-mitra-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 240ms ease;
+}
+
+.clq-editorial .clq-mitra-item:hover .clq-mitra-thumb img {
+  transform: scale(1.02);
+}
+
+.clq-editorial .clq-mitra-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.clq-editorial .clq-mitra-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--pk-r-pill);
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-line-light);
+  color: var(--pk-muted);
+  font: 600 0.75rem/1.35 var(--cqlp-font-heading);
+}
+
+.clq-editorial .clq-mitra-badge.is-accent {
+  background: var(--pk-accent-soft);
+  border-color: #d7e5ff;
+  color: var(--pk-accent-dark);
+}
+
+.clq-editorial .clq-mitra-item h3 {
+  font-size: clamp(1.06rem, 0.96rem + 0.4vw, 1.25rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--pk-ink);
+  text-wrap: balance;
+}
+
+.clq-editorial .clq-mitra-item p {
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: var(--pk-muted);
+  text-wrap: pretty;
+}
+
+.clq-editorial .clq-mitra-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.2rem;
+  color: var(--pk-accent-dark);
+  font: 650 0.875rem/1.4 var(--cqlp-font-heading);
+  text-decoration: none;
+}
+
+.clq-editorial .clq-mitra-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+@media (max-width: 960px) {
+  .clq-editorial .clq-mitra-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .clq-editorial .clq-mitra-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
